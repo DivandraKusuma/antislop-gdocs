@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="antislop-gdocs light banner">
+  <rect width="1200" height="300" rx="16" fill="#FAF9F6"/>
+  <rect x="1.5" y="1.5" width="1197" height="297" rx="14.5" fill="none" stroke="#E4E4E7" stroke-width="1.5"/>
+
+  <!-- Minimalist Document Outline Motif (left) -->
+  <g transform="translate(88, 58)">
+    <rect x="0" y="0" width="144" height="184" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.5"/>
+    <rect x="0" y="0" width="6" height="184" rx="3" fill="#1A73E8"/>
+    <!-- Folded corner accent -->
+    <path d="M116 0 L144 28 L116 28 Z" fill="#E8F0FE"/>
+    <path d="M116 0 L116 28 L144 28" fill="none" stroke="#D4D4D8" stroke-width="1.5"/>
+
+    <!-- Clean heading hierarchy lines -->
+    <rect x="22" y="28" width="76" height="9" rx="4.5" fill="#18181B"/>
+    <rect x="22" y="54" width="16" height="6" rx="3" fill="#1A73E8"/>
+    <rect x="44" y="54" width="66" height="6" rx="3" fill="#3F3F46"/>
+    <rect x="34" y="72" width="78" height="4" rx="2" fill="#A1A1AA"/>
+    <rect x="34" y="84" width="62" height="4" rx="2" fill="#D4D4D8"/>
+
+    <rect x="22" y="106" width="16" height="6" rx="3" fill="#1A73E8"/>
+    <rect x="44" y="106" width="54" height="6" rx="3" fill="#3F3F46"/>
+    <rect x="34" y="124" width="84" height="4" rx="2" fill="#A1A1AA"/>
+    <rect x="34" y="136" width="70" height="4" rx="2" fill="#D4D4D8"/>
+
+    <!-- Strikethrough slop badge -->
+    <rect x="22" y="154" width="100" height="16" rx="4" fill="#E6F4EA"/>
+    <text x="72" y="165.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#137333">NO SLOP</text>
+  </g>
+
+  <!-- Wordmark & Copy -->
+  <g transform="translate(274, 84)">
+    <rect x="0" y="0" width="44" height="4" rx="2" fill="#1A73E8"/>
+    <text x="0" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.5" fill="#18181B">antislop-gdocs</text>
+    <text x="2" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" fill="#52525B">Editorial &amp; Heading Filter for Google Docs</text>
+
+    <!-- Quiet Metadata Pills -->
+    <g transform="translate(0, 118)">
+      <rect x="0" y="0" width="96" height="30" rx="6" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+      <text x="48" y="19.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#27272A">18 Rules</text>
+
+      <rect x="108" y="0" width="144" height="30" rx="6" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+      <text x="180" y="19.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#27272A">12 Heading Checks</text>
+
+      <rect x="264" y="0" width="124" height="30" rx="6" fill="#E8F0FE" stroke="#D2E3FC" stroke-width="1"/>
+      <text x="326" y="19.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1967D2">Any Language</text>
+    </g>
+  </g>
+</svg>

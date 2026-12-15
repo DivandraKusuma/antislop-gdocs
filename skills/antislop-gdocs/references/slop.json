@@ -1,0 +1,324 @@
+{
+  "version": "1.0.0",
+  "note": "Lexicon and pattern definitions used by deslop.py and detect.py. Users can edit lexicons freely to add domain terms or new language blocks under `lexicons`. Universal checks (invisible characters, em dashes, heading hygiene, doc leaks, burstiness, and structural rhythm) apply to any language.",
+  "invisible": [
+    {"cp": "U+200B", "name": "ZERO WIDTH SPACE", "action": "delete"},
+    {"cp": "U+200C", "name": "ZERO WIDTH NON-JOINER", "action": "delete"},
+    {"cp": "U+200D", "name": "ZERO WIDTH JOINER", "action": "delete"},
+    {"cp": "U+2060", "name": "WORD JOINER", "action": "delete"},
+    {"cp": "U+FEFF", "name": "ZERO WIDTH NO-BREAK SPACE / BOM", "action": "delete"},
+    {"cp": "U+00AD", "name": "SOFT HYPHEN", "action": "delete"},
+    {"cp": "U+180E", "name": "MONGOLIAN VOWEL SEPARATOR", "action": "delete"},
+    {"cp": "U+061C", "name": "ARABIC LETTER MARK", "action": "delete"},
+    {"cp": "U+200E", "name": "LEFT-TO-RIGHT MARK", "action": "delete"},
+    {"cp": "U+200F", "name": "RIGHT-TO-LEFT MARK", "action": "delete"},
+    {"cp": "U+E0000-U+E007F", "name": "TAG CHARACTERS (invisible ASCII smuggling)", "action": "delete"},
+    {"cp": "U+2063", "name": "INVISIBLE SEPARATOR", "action": "delete"},
+    {"cp": "U+00A0", "name": "NO-BREAK SPACE", "action": "space"},
+    {"cp": "U+202F", "name": "NARROW NO-BREAK SPACE", "action": "space"},
+    {"cp": "U+2009", "name": "THIN SPACE", "action": "space"},
+    {"cp": "U+2007", "name": "FIGURE SPACE", "action": "space"},
+    {"cp": "U+2003", "name": "EM SPACE", "action": "space"},
+    {"cp": "U+2002", "name": "EN SPACE", "action": "space"}
+  ],
+  "typographic": [
+    {"from": "—", "name": "EM DASH", "to": ", "},
+    {"from": "–", "name": "EN DASH", "to": "-"},
+    {"from": "…", "name": "HORIZONTAL ELLIPSIS", "to": "..."}
+  ],
+  "lexicons": {
+    "en": {
+      "phrases": [
+        {"find": "in today's fast-paced world", "replace": "", "family": "runway"},
+        {"find": "in today's fast-paced digital world", "replace": "", "family": "runway"},
+        {"find": "in today's digital landscape", "replace": "", "family": "runway"},
+        {"find": "in today's ever-evolving landscape", "replace": "", "family": "runway"},
+        {"find": "in an era of rapid technological disruption", "replace": "", "family": "runway"},
+        {"find": "in an increasingly connected world", "replace": "", "family": "runway"},
+        {"find": "it is important to note that", "replace": "", "family": "filler"},
+        {"find": "it is worth noting that", "replace": "", "family": "filler"},
+        {"find": "it goes without saying that", "replace": "", "family": "filler"},
+        {"find": "in order to", "replace": "to", "family": "filler"},
+        {"find": "due to the fact that", "replace": "because", "family": "filler"},
+        {"find": "at this point in time", "replace": "now", "family": "filler"},
+        {"find": "for the purpose of", "replace": "for", "family": "filler"},
+        {"find": "in the event that", "replace": "if", "family": "filler"},
+        {"find": "with regard to", "replace": "about", "family": "filler"},
+        {"find": "on a daily basis", "replace": "daily", "family": "filler"},
+        {"find": "at the end of the day", "replace": "", "family": "closer"},
+        {"find": "in conclusion", "replace": "", "family": "closer"},
+        {"find": "in summary", "replace": "", "family": "closer"},
+        {"find": "to summarize", "replace": "", "family": "closer"},
+        {"find": "all in all", "replace": "", "family": "closer"},
+        {"find": "let's dive in", "replace": "", "family": "opener"},
+        {"find": "let us dive in", "replace": "", "family": "opener"},
+        {"find": "without further ado", "replace": "", "family": "opener"},
+        {"find": "here's what you need to know", "replace": "", "family": "opener"},
+        {"find": "i hope this helps", "replace": "", "family": "chatbot"},
+        {"find": "let me know if you have any questions", "replace": "", "family": "chatbot"},
+        {"find": "would you like me to", "replace": "", "family": "chatbot"},
+        {"find": "as an ai", "replace": "", "family": "chatbot"},
+        {"find": "as a language model", "replace": "", "family": "chatbot"},
+        {"find": "as of my last update", "replace": "", "family": "chatbot"},
+        {"find": "as of my knowledge cutoff", "replace": "", "family": "chatbot"},
+        {"find": "the future looks bright", "replace": "", "family": "closer"},
+        {"find": "exciting times lie ahead", "replace": "", "family": "closer"},
+        {"find": "a testament to", "replace": "proof of", "family": "inflation"},
+        {"find": "marking a pivotal moment", "replace": "changing how we work", "family": "inflation"},
+        {"find": "ushering in a new era", "replace": "starting a shift", "family": "inflation"},
+        {"find": "at its core", "replace": "", "family": "authority"},
+        {"find": "the heart of the matter", "replace": "the main issue", "family": "authority"},
+        {"find": "what really matters", "replace": "what matters", "family": "authority"},
+        {"find": "serves as", "replace": "is", "family": "copula"},
+        {"find": "stands as", "replace": "is", "family": "copula"},
+        {"find": "functions as", "replace": "works as", "family": "copula"},
+        {"find": "boasts", "replace": "has", "family": "copula"},
+        {"find": "conduct an analysis of", "replace": "analyze", "family": "nominalization"},
+        {"find": "perform the implementation of", "replace": "implement", "family": "nominalization"},
+        {"find": "provide assistance with", "replace": "help with", "family": "nominalization"},
+        {"find": "carry out an evaluation of", "replace": "evaluate", "family": "nominalization"},
+        {"find": "a myriad of", "replace": "many", "family": "quantifier"},
+        {"find": "a plethora of", "replace": "many", "family": "quantifier"},
+        {"find": "a wide range of", "replace": "several", "family": "quantifier"},
+        {"find": "play a crucial role", "replace": "matter", "family": "inflation"},
+        {"find": "plays a crucial role", "replace": "matters", "family": "inflation"},
+        {"find": "play a pivotal role", "replace": "matter", "family": "inflation"},
+        {"find": "plays a pivotal role", "replace": "matters", "family": "inflation"},
+        {"find": "simply put", "replace": "", "family": "filler"},
+        {"find": "in essence", "replace": "", "family": "filler"},
+        {"find": "as a matter of fact", "replace": "", "family": "filler"},
+        {"find": "it should be noted that", "replace": "", "family": "filler"},
+        {"find": "needless to say", "replace": "", "family": "filler"},
+        {"find": "the reason is because", "replace": "because", "family": "filler"},
+        {"find": "for all intents and purposes", "replace": "", "family": "filler"}
+      ],
+      "words": [
+        {"find": "delve", "replace": "look", "family": "vocab"},
+        {"find": "delves", "replace": "looks", "family": "vocab"},
+        {"find": "delving", "replace": "looking", "family": "vocab"},
+        {"find": "leverage", "replace": "use", "family": "vocab"},
+        {"find": "leveraging", "replace": "using", "family": "vocab"},
+        {"find": "utilize", "replace": "use", "family": "vocab"},
+        {"find": "utilizing", "replace": "using", "family": "vocab"},
+        {"find": "utilization", "replace": "use", "family": "vocab"},
+        {"find": "robust", "replace": "reliable", "family": "vocab"},
+        {"find": "seamless", "replace": "smooth", "family": "vocab"},
+        {"find": "seamlessly", "replace": "smoothly", "family": "vocab"},
+        {"find": "crucial", "replace": "important", "family": "vocab"},
+        {"find": "pivotal", "replace": "key", "family": "vocab"},
+        {"find": "tapestry", "replace": "mix", "family": "vocab"},
+        {"find": "landscape", "replace": "field", "family": "vocab"},
+        {"find": "game-changer", "replace": "major shift", "family": "buzzword"},
+        {"find": "cutting-edge", "replace": "modern", "family": "buzzword"},
+        {"find": "next-generation", "replace": "newer", "family": "buzzword"},
+        {"find": "revolutionary", "replace": "new", "family": "buzzword"},
+        {"find": "unlock", "replace": "open", "family": "vocab"},
+        {"find": "elevate", "replace": "improve", "family": "vocab"},
+        {"find": "empower", "replace": "help", "family": "vocab"},
+        {"find": "foster", "replace": "support", "family": "vocab"},
+        {"find": "spearhead", "replace": "lead", "family": "vocab"},
+        {"find": "streamline", "replace": "simplify", "family": "vocab"},
+        {"find": "facilitate", "replace": "enable", "family": "vocab"},
+        {"find": "comprehensive", "replace": "full", "family": "vocab"},
+        {"find": "holistic", "replace": "complete", "family": "vocab"},
+        {"find": "myriad", "replace": "many", "family": "quantifier"},
+        {"find": "plethora", "replace": "many", "family": "quantifier"},
+        {"find": "paramount", "replace": "essential", "family": "vocab"},
+        {"find": "furthermore", "replace": "also", "family": "transition"},
+        {"find": "moreover", "replace": "also", "family": "transition"}
+      ]
+    },
+    "id": {
+      "phrases": [
+        {"find": "di era digital yang serba cepat", "replace": "", "family": "runway"},
+        {"find": "di tengah perkembangan teknologi yang pesat", "replace": "", "family": "runway"},
+        {"find": "di dunia yang semakin terhubung", "replace": "", "family": "runway"},
+        {"find": "dalam lanskap digital saat ini", "replace": "", "family": "runway"},
+        {"find": "perlu dicatat bahwa", "replace": "", "family": "filler"},
+        {"find": "penting untuk dicatat bahwa", "replace": "", "family": "filler"},
+        {"find": "penting untuk dipahami bahwa", "replace": "", "family": "filler"},
+        {"find": "pada dasarnya", "replace": "", "family": "authority"},
+        {"find": "secara keseluruhan", "replace": "", "family": "closer"},
+        {"find": "dapat disimpulkan bahwa", "replace": "", "family": "closer"},
+        {"find": "sebagai penutup", "replace": "", "family": "closer"},
+        {"find": "mari kita selami", "replace": "", "family": "opener"},
+        {"find": "tanpa basa-basi lagi", "replace": "", "family": "opener"},
+        {"find": "semoga ini membantu", "replace": "", "family": "chatbot"},
+        {"find": "semoga membantu", "replace": "", "family": "chatbot"},
+        {"find": "beri tahu saya jika ada pertanyaan", "replace": "", "family": "chatbot"},
+        {"find": "memainkan peran penting", "replace": "berpengaruh besar", "family": "inflation"},
+        {"find": "memainkan peran krusial", "replace": "berpengaruh besar", "family": "inflation"},
+        {"find": "menjadi kunci utama", "replace": "menentukan", "family": "inflation"},
+        {"find": "tidak hanya sekadar", "replace": "bukan cuma", "family": "parallelism"},
+        {"find": "solusi yang komprehensif", "replace": "solusi lengkap", "family": "buzzword"},
+        {"find": "pendekatan yang holistik", "replace": "pendekatan menyeluruh", "family": "buzzword"},
+        {"find": "ekosistem yang dinamis", "replace": "lingkungan kerja", "family": "buzzword"},
+        {"find": "mengoptimalkan secara signifikan", "replace": "meningkatkan", "family": "buzzword"},
+        {"find": "mengubah lanskap", "replace": "mengubah cara kerja", "family": "inflation"},
+        {"find": "hanya sekadar", "replace": "hanya", "family": "filler"},
+        {"find": "pada intinya", "replace": "", "family": "filler"},
+        {"find": "tidak dapat dipungkiri bahwa", "replace": "", "family": "filler"},
+        {"find": "secara garis besar", "replace": "", "family": "filler"},
+        {"find": "sebagai catatan", "replace": "", "family": "filler"}
+      ],
+      "words": [
+        {"find": "krusial", "replace": "penting", "family": "vocab"},
+        {"find": "komprehensif", "replace": "lengkap", "family": "vocab"},
+        {"find": "holistik", "replace": "menyeluruh", "family": "vocab"},
+        {"find": "revolusioner", "replace": "baru", "family": "buzzword"},
+        {"find": "signifikan", "replace": "besar", "family": "vocab"},
+        {"find": "lanskap", "replace": "bidang", "family": "vocab"}
+      ]
+    }
+  },
+  "heading_tells": [
+    {
+      "id": "emoji-heading",
+      "name": "Decorative emoji in heading",
+      "regex": "(?m)^#{1,6}\\s+(?:[\\U0001F300-\\U0001FAFF\\u2600-\\u27BF].*|.*[\\U0001F300-\\U0001FAFF\\u2600-\\u27BF])\\s*$",
+      "severity": "HIGH",
+      "auto_fix": true,
+      "fix": "Strip decorative emojis from headings; headings navigate structure, not mood."
+    },
+    {
+      "id": "colon-reveal-heading",
+      "name": "Colon-reveal or metaphor heading",
+      "regex": "(?m)^#{1,6}\\s+[^:\\n]{4,45}:\\s+\\S+",
+      "severity": "MEDIUM",
+      "auto_fix": false,
+      "fix": "Name the topic directly instead of staging a metaphor + colon reveal (unless labeling 'Product: Role')."
+    },
+    {
+      "id": "template-heading",
+      "name": "Generic template section heading",
+      "regex": "(?im)^#{1,6}\\s+(?:introduction|overview|executive summary|key takeaways|final thoughts|conclusion|wrapping up|summary|pendahuluan|ringkasan eksekutif|kesimpulan|penutup|poin-poin utama)\\s*$",
+      "severity": "MEDIUM",
+      "auto_fix": false,
+      "fix": "Rename the heading to reflect the real content (e.g. 'Why checkout drops at step 3')."
+    },
+    {
+      "id": "all-caps-heading",
+      "name": "ALL CAPS shouting heading",
+      "regex": "(?m)^#{1,6}\\s+(?:[A-Z]{2,}[ \\t]+){1,}[A-Z]{2,}\\s*$",
+      "severity": "HIGH",
+      "auto_fix": false,
+      "fix": "Use natural sentence case (or concise title case for document title) instead of ALL CAPS."
+    },
+    {
+      "id": "trailing-punct-heading",
+      "name": "Trailing colon or period on heading",
+      "regex": "(?m)^#{1,6}\\s+.+[:.]\\s*$",
+      "severity": "LOW",
+      "auto_fix": true,
+      "fix": "Remove trailing colon or period from headings."
+    },
+    {
+      "id": "numbered-prefix-clutter",
+      "name": "Redundant 'Section N:' or deep 1.2.3.4 prefix",
+      "regex": "(?im)^#{1,6}\\s+(?:(?:section|part|chapter|phase|step|bab|bagian)\\s+\\d+[:.\\-]\\s*|\\d+(?:\\.\\d+){3,}\\s+)",
+      "severity": "MEDIUM",
+      "auto_fix": false,
+      "fix": "Drop redundant 'Section N:' / 'Bab N:' wrappers or collapse 4-level numbering to flat H2/H3."
+    }
+  ],
+  "doc_leaks": [
+    {
+      "id": "github-alert-leak",
+      "name": "GitHub alert syntax (> [!NOTE])",
+      "regex": "(?m)^\\s*>\\s*\\[!(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION)\\]",
+      "fix": "gdocs import-md degrades > [!NOTE] to plain text. Replace with a shaded paragraph_bg_color callout or bold label."
+    },
+    {
+      "id": "raw-latex-leak",
+      "name": "Raw LaTeX block ($$...$$)",
+      "regex": "\\$\\$[\\s\\S]*?\\$\\$",
+      "fix": "Google Docs import-md does not render raw $$ LaTeX blocks. Convert to readable Unicode text or native equation/image."
+    },
+    {
+      "id": "raw-html-leak",
+      "name": "Raw HTML tag in doc text",
+      "regex": "<(?:div|span|br|table|tr|td|details|summary|p|font)\\b[^>]*>",
+      "fix": "Strip raw HTML tags; use native Google Docs formatting or Markdown."
+    },
+    {
+      "id": "inline-header-bullets",
+      "name": "Inline-header bullet list (- **Label:** text)",
+      "regex": "(?m)^\\s*[-*•]\\s+\\*\\*[^*\\n]{2,40}:\\*\\*\\s+\\S+",
+      "fix": "Convert repetitive '- **Label:** description' bullet lists into flowing prose or a clean 2-column table."
+    },
+    {
+      "id": "emoji-bullets",
+      "name": "Emoji bullet list",
+      "regex": "(?m)^\\s*[\\U0001F300-\\U0001FAFF\\u2705\\u2728\\u27A1\\u2B05\\u2714]\\s*\\S",
+      "fix": "Use standard Google Docs bullets or numbered lists instead of emoji prefixes."
+    },
+    {
+      "id": "chatbot-artifacts",
+      "name": "Chatbot opener or closer leftover",
+      "regex": "(?im)^(?:sure[,!]|certainly[,!]|absolutely[,!]|great question[!]|here(?:'s| is) (?:the|your|a) (?:draft|document|revised)|i hope this helps|let me know if you(?:'d like| need| want)|as an ai\\b|as a language model\\b|as of my (?:last update|knowledge cutoff)|tentu[,!]|berikut adalah (?:draf|dokumen)|semoga (?:ini )?membantu)",
+      "fix": "Delete the conversational wrapper; a Google Doc starts directly with its title and content."
+    }
+  ],
+  "structures": [
+    {
+      "id": "not-just",
+      "regex": "(?i)\\bit'?s not (?:just|only) [^.!?\\n]{2,60}[,.] it'?s\\b",
+      "name": "\"It's not just X, it's Y\"",
+      "fix": "Say the direct thing you mean; cut the setup contrast."
+    },
+    {
+      "id": "not-only",
+      "regex": "(?i)\\bnot only\\b[^.!?\\n]{2,80}\\bbut also\\b",
+      "name": "\"Not only X ... but also Y\"",
+      "fix": "Write two direct sentences or cut the weaker half."
+    },
+    {
+      "id": "isnt-about",
+      "regex": "(?i)\\b(?:this|it) is(?:n'?t| not) about [^.!?\\n]{2,60}[.!] it'?s about\\b",
+      "name": "\"It isn't about X. It's about Y.\"",
+      "fix": "Lead with Y."
+    },
+    {
+      "id": "id-bukan-hanya",
+      "regex": "(?i)\\btidak hanya\\b[^.!?\\n]{2,80}\\btetapi juga\\b|\\bbukan hanya\\b[^.!?\\n]{2,80}\\bmelainkan juga\\b",
+      "name": "Indonesian \"Tidak hanya X, tetapi juga Y\"",
+      "fix": "Split or state the direct point without formulaic parallelism."
+    },
+    {
+      "id": "the-result",
+      "regex": "(?im)^\\s*(?:the result|the best part|the kicker|the catch|hasilnya)\\?\\s*$",
+      "name": "One-word rhetorical reveal line",
+      "fix": "State the result directly inside the paragraph."
+    },
+    {
+      "id": "triad",
+      "regex": "(?i)\\b\\w+, \\w+, and \\w+\\.",
+      "name": "Rule-of-three sentence closer",
+      "fix": "Avoid forcing every claim into three parallel nouns."
+    },
+    {
+      "id": "staccato-drama",
+      "regex": "(?:^|[.!?]\\s+)(?:No|Not|Zero)\\s+\\w+\\.(?:\\s+(?:No|Not|Zero)\\s+\\w+\\.){2,}",
+      "name": "Staccato dramatic fragments",
+      "fix": "Combine fragmented dramatic beats into a natural sentence."
+    },
+    {
+      "id": "theatrical-takeaway",
+      "regex": "(?i)\\b(?:read that again|let that sink in|here is the bottom line|the takeaway is simple)\\b",
+      "name": "Theatrical takeaway coaching",
+      "fix": "Let the evidence stand without telling the reader how to react."
+    },
+    {
+      "id": "caps-shout",
+      "regex": "\\b[A-Z]{3,}\\b(?:\\s+\\b[A-Z]{3,}\\b){2,}",
+      "name": "All-caps emphasis run in prose",
+      "fix": "Express urgency through phrasing rather than shouting in ALL CAPS."
+    },
+    {
+      "id": "double-hyphen-dash",
+      "regex": "\\s--\\s",
+      "name": "Spaced double-hyphen acting as em dash",
+      "fix": "Replace with a comma, period, colon, or parentheses."
+    }
+  ]
+}

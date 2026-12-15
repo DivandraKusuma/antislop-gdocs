@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" width="640" height="430" role="img" aria-label="After antislop-gdocs comparison">
+  <!-- Outer frame -->
+  <rect width="640" height="430" rx="12" fill="#F8F9FA"/>
+  <rect x="1" y="1" width="638" height="428" rx="11" fill="none" stroke="#DADCE0" stroke-width="1.5"/>
+
+  <!-- Top Google Docs-like Header -->
+  <rect x="1" y="1" width="638" height="44" rx="11" fill="#FFFFFF"/>
+  <rect x="1" y="32" width="638" height="13" fill="#FFFFFF"/>
+  <line x1="1" y1="45" x2="639" y2="45" stroke="#E0E0E0" stroke-width="1"/>
+
+  <!-- Doc icon + Title -->
+  <rect x="16" y="12" width="16" height="20" rx="2" fill="#1A73E8"/>
+  <line x1="20" y1="19" x2="28" y2="19" stroke="#FFFFFF" stroke-width="1.5"/>
+  <line x1="20" y1="23" x2="28" y2="23" stroke="#FFFFFF" stroke-width="1.5"/>
+  <line x1="20" y1="27" x2="25" y2="27" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="42" y="27" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#202124">Q3 Postgres 16 Migration Plan</text>
+
+  <!-- Green Craft Score Badge -->
+  <rect x="412" y="10" width="212" height="24" rx="12" fill="#E6F4EA" stroke="#A8DAB5" stroke-width="1"/>
+  <text x="518" y="26" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#137333">CRAFT SCORE: 79.0 PASS (+62.9)</text>
+
+  <!-- Left Sidebar: Clean Document Outline -->
+  <rect x="1" y="46" width="184" height="383" fill="#FFFFFF"/>
+  <line x1="185" y1="46" x2="185" y2="429" stroke="#E0E0E0" stroke-width="1"/>
+  <text x="16" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="0.5" fill="#5F6368">DOCUMENT OUTLINE</text>
+
+  <text x="16" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#202124">Q3 Postgres 16 Migration...</text>
+  <rect x="10" y="108" width="164" height="26" rx="4" fill="#E8F0FE"/>
+  <text x="22" y="125" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="600" fill="#1967D2">Why we are migrating off...</text>
+  <text x="22" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#3C4043">Rollout phases &amp; rollback</text>
+  <text x="22" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#3C4043">Open blockers for leads</text>
+
+  <rect x="16" y="196" width="152" height="22" rx="4" fill="#E6F4EA"/>
+  <text x="92" y="210.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#137333">H1 -&gt; H2 CLEAN (0 SKIPS)</text>
+
+  <!-- Right Document Page -->
+  <rect x="202" y="60" width="420" height="354" rx="4" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+
+  <!-- Single-line metadata + single top HR -->
+  <text x="220" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700" fill="#202124">Q3 Postgres 16 Migration Plan</text>
+  <text x="220" y="101" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" fill="#5F6368">Owner: Platform Team  |  Window: Oct 12-18, 2026  |  Status: Draft</text>
+  <line x1="220" y1="112" x2="604" y2="112" stroke="#DADCE0" stroke-width="1"/>
+
+  <!-- Informative H2 + Answer-First Prose -->
+  <text x="220" y="135" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#065A82">Why we are migrating off Postgres 14</text>
+  <text x="220" y="155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#202124">Our billing cluster hit 84% connection saturation twice during the</text>
+  <text x="220" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#202124">August 2026 flash sale. Query p99 on invoices climbed from 18ms</text>
+  <text x="220" y="185" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#202124">to 240ms. Waiting is risky: Postgres 14 hits EOL in November 2026.</text>
+
+  <!-- Informative H2 + Framed Auto-Fitted Table -->
+  <text x="220" y="216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#065A82">Rollout phases and rollback steps</text>
+  <text x="220" y="235" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#202124">Staging runs for five days before cutover. Logical replication keeps</text>
+  <text x="220" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#202124">rollback under three minutes if 5xx rates climb.</text>
+
+  <!-- Clean Auto-Fitted Table -->
+  <g transform="translate(220, 263)">
+    <rect x="0" y="0" width="384" height="84" rx="3" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+    <rect x="0" y="0" width="384" height="22" fill="#E1F5FE"/>
+    <line x1="0" y1="22" x2="384" y2="22" stroke="#DADCE0" stroke-width="1"/>
+    <line x1="0" y1="43" x2="384" y2="43" stroke="#ECEFF1" stroke-width="1"/>
+    <line x1="0" y1="64" x2="384" y2="64" stroke="#ECEFF1" stroke-width="1"/>
+    <line x1="126" y1="0" x2="126" y2="84" stroke="#DADCE0" stroke-width="1"/>
+    <line x1="210" y1="0" x2="210" y2="84" stroke="#DADCE0" stroke-width="1"/>
+
+    <text x="8" y="15" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="700" fill="#065A82">Phase</text>
+    <text x="134" y="15" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="700" fill="#065A82">Target</text>
+    <text x="218" y="15" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="700" fill="#065A82">Rollback Trigger</text>
+
+    <text x="8" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" fill="#202124">Staging dry run</text>
+    <text x="134" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" fill="#202124">Oct 5, 2026</text>
+    <text x="218" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" fill="#202124">Query plan regression &gt; 15%</text>
+
+    <text x="8" y="57" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" fill="#202124">PgBouncer rollout</text>
+    <text x="134" y="57" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" fill="#202124">Oct 12, 2026</text>
+    <text x="218" y="57" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" fill="#202124">Pool wait time &gt; 50ms</text>
+
+    <text x="8" y="77" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" fill="#202124">Production cutover</text>
+    <text x="134" y="77" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" fill="#202124">Oct 17, 2026</text>
+    <text x="218" y="77" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" fill="#202124">5xx rate &gt; 0.5% for 2 min</text>
+  </g>
+
+  <!-- Post-table Takeaway -->
+  <text x="220" y="368" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#202124">The old replica stays read-only for 72 hours to verify batch exports.</text>
+  <line x1="220" y1="384" x2="604" y2="384" stroke="#DADCE0" stroke-width="1"/>
+  <text x="412" y="401" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-style="italic" fill="#9AA0A6">Internal Engineering Spec - Platform Team</text>
+</svg>

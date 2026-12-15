@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" width="640" height="430" role="img" aria-label="Before antislop-gdocs comparison">
+  <!-- Outer frame -->
+  <rect width="640" height="430" rx="12" fill="#F8F9FA"/>
+  <rect x="1" y="1" width="638" height="428" rx="11" fill="none" stroke="#DADCE0" stroke-width="1.5"/>
+
+  <!-- Top Google Docs-like Header -->
+  <rect x="1" y="1" width="638" height="44" rx="11" fill="#FFFFFF"/>
+  <rect x="1" y="32" width="638" height="13" fill="#FFFFFF"/>
+  <line x1="1" y1="45" x2="639" y2="45" stroke="#E0E0E0" stroke-width="1"/>
+
+  <!-- Doc icon + Title -->
+  <rect x="16" y="12" width="16" height="20" rx="2" fill="#4285F4"/>
+  <line x1="20" y1="19" x2="28" y2="19" stroke="#FFFFFF" stroke-width="1.5"/>
+  <line x1="20" y1="23" x2="28" y2="23" stroke="#FFFFFF" stroke-width="1.5"/>
+  <line x1="20" y1="27" x2="25" y2="27" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="42" y="27" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#202124">Q3 Infrastructure Roadmap</text>
+
+  <!-- Red Craft Score Badge -->
+  <rect x="436" y="10" width="188" height="24" rx="12" fill="#FCE8E6" stroke="#F6AEA9" stroke-width="1"/>
+  <text x="530" y="26" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#C5221F">CRAFT SCORE: 16.1 FLAGGED</text>
+
+  <!-- Left Sidebar: Broken Document Outline -->
+  <rect x="1" y="46" width="184" height="383" fill="#FFFFFF"/>
+  <line x1="185" y1="46" x2="185" y2="429" stroke="#E0E0E0" stroke-width="1"/>
+  <text x="16" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="0.5" fill="#5F6368">DOCUMENT OUTLINE</text>
+
+  <text x="16" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#202124">Q3 Infrastructure Roadmap</text>
+  <text x="24" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#B3261E">Executive Summary: Unl...</text>
+  <text x="36" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#B3261E">1.1.1.1 Legacy Bottlen...</text>
+  <text x="36" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#C5221F">(skipped H2 -&gt; H4)</text>
+
+  <rect x="14" y="166" width="158" height="32" rx="4" fill="#FCE8E6"/>
+  <text x="22" y="180" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#C5221F">"Key Architectural Benefits"</text>
+  <text x="22" y="192" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#A50E0E">missing (fake bold text)</text>
+
+  <text x="24" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="600" fill="#B3261E">KEY TAKEAWAYS:</text>
+  <text x="24" y="232" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#C5221F">(ALL CAPS + colon + template)</text>
+
+  <!-- Right Document Page -->
+  <rect x="202" y="60" width="420" height="354" rx="4" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1"/>
+
+  <!-- Chatbot Opener Highlight -->
+  <rect x="220" y="76" width="384" height="22" rx="3" fill="#FEF7E0"/>
+  <text x="226" y="91" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#B06000">Sure! Here is your Q3 proposal. I hope this helps!</text>
+
+  <!-- Bad Emoji + Colon Heading -->
+  <text x="220" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700" fill="#1A73E8">Executive Summary: Unlocking the Future</text>
+  <rect x="530" y="106" width="74" height="17" rx="3" fill="#FCE8E6"/>
+  <text x="567" y="118" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#C5221F">EMOJI + SLOP</text>
+
+  <!-- Sloppy Prose -->
+  <text x="220" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#3C4043">In today's fast-paced digital landscape, teams must</text>
+  <text x="220" y="157" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#3C4043">leverage robust, seamless infrastructure — while facing</text>
+  <text x="220" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#3C4043">a myriad of challenges. It's not just about storage, it's</text>
+  <text x="220" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#3C4043">about unlocking next-generation performance.</text>
+
+  <!-- HR Spam 1 -->
+  <line x1="220" y1="201" x2="604" y2="201" stroke="#E0E0E0" stroke-width="1"/>
+
+  <!-- Raw GitHub Alert Leak -->
+  <rect x="220" y="212" width="384" height="36" rx="3" fill="#FCE8E6"/>
+  <text x="228" y="227" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#C5221F">&gt; [!NOTE]</text>
+  <text x="228" y="241" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#C5221F">Raw Markdown alert leaked into Google Docs</text>
+
+  <!-- HR Spam 2 -->
+  <line x1="220" y1="260" x2="604" y2="260" stroke="#E0E0E0" stroke-width="1"/>
+
+  <!-- Fake Bold Heading + Inline-Header Bullet Wall -->
+  <text x="220" y="279" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#202124">Key Architectural Benefits</text>
+  <text x="224" y="298" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#3C4043">&#8226; <tspan font-weight="700">High Performance:</tspan> Faster queries across services.</text>
+  <text x="224" y="314" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#3C4043">&#8226; <tspan font-weight="700">Seamless Reliability:</tspan> Zero downtime at peak load.</text>
+  <text x="224" y="330" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#3C4043">&#8226; <tspan font-weight="700">Robust Security:</tspan> Comprehensive protection.</text>
+
+  <!-- HR Spam 3 -->
+  <line x1="220" y1="344" x2="604" y2="344" stroke="#E0E0E0" stroke-width="1"/>
+
+  <!-- ALL CAPS Template Heading -->
+  <text x="220" y="364" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#1A73E8">KEY TAKEAWAYS:</text>
+  <text x="220" y="384" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#5F6368">In conclusion, the future looks bright. Let me know if...</text>
+</svg>
