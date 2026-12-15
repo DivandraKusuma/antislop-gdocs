@@ -23,7 +23,7 @@
 
 ---
 
-**antislop-gdocs** is an editorial and formatting filter an AI agent reads before drafting, syncing, or auditing a Google Doc. It removes invisible Unicode watermarks, em dashes, AI buzzwords, Markdown-to-Docs leaks, and broken heading formats without flattening your voice or prescribing a single visual theme. Inside are 18 rules in three tiers, 12 bad-heading checks, two zero-dependency Python scripts (`deslop.py` and `detect.py`), and a mandatory PASS/FAIL gate that pairs directly with the `gdocs` CLI in any language.
+**antislop-gdocs** is an editorial and formatting filter an AI agent reads before drafting, syncing, or auditing a Google Doc. It strips invisible Unicode watermarks, em dashes, decorative horizontal rules, AI buzzwords, Markdown-to-Docs leaks, and broken heading formats, enforces justified body paragraphs (`JUSTIFIED`) plus numbered `HEADING_5`/`HEADING_6` captions with surrounding narration for automatic List of Tables and List of Figures, and runs two zero-dependency Python tools (`deslop.py` and `detect.py`) in any language.
 
 ## Before and after
 
@@ -32,12 +32,12 @@ One engineering proposal brief, tested without `antislop-gdocs` and with it, so 
 | **Before: without `antislop-gdocs`** | **After: with `antislop-gdocs`** |
 |:--|:--|
 | <a href="assets/compare/before-doc.svg"><img src="assets/compare/before-doc.svg" alt="Before: Google Doc with chatbot opener, emoji colon-reveal heading, skipped H2 to H4 level, missing fake bold heading in Document Outline, raw GitHub alert leak, and HR spam" width="100%"></a> | <a href="assets/compare/after-doc.svg"><img src="assets/compare/after-doc.svg" alt="After: Clean Google Doc with proper H1 to H2 outline, Answer-First prose with concrete metrics, and an auto-fitted table" width="100%"></a> |
-| Chatbot wrapper, emoji + colon-reveal headings, skipped levels (`1.1.1.1`), fake bold headings invisible in the Document Outline, raw `> [!NOTE]` syntax, and `16.1 FLAGGED`. | Clean `H1 -> H2` Document Outline, Answer-First prose with real numbers, a framed and auto-fitted rollout table, and `79.0 PASS (+62.9)`. |
+| Chatbot wrapper, emoji + colon-reveal headings, skipped levels (`1.1.1.1`), fake bold headings invisible in the Document Outline, horizontal divider spam, raw `> [!NOTE]` syntax, and `15.6 FLAGGED`. | Clean `H1 -> H2` Document Outline, zero horizontal lines, justified Answer-First prose, `HEADING_5` table caption with lead-in and follow-up narration, and `81.4 PASS (+65.8)`. |
 
 <br>
 
 <details>
-<summary>Click here for the exact <code>detect.py</code> 6-check score diff (16.1 FLAGGED -&gt; 79.0 PASS)</summary>
+<summary>Click here for the exact <code>detect.py</code> 6-check score diff (15.6 FLAGGED -&gt; 81.4 PASS)</summary>
 
 Run directly against [sloppy-doc.md](skills/antislop-gdocs/examples/sloppy-doc.md) and [clean-doc.md](skills/antislop-gdocs/examples/clean-doc.md):
 
@@ -46,8 +46,8 @@ GDOCS ANTI-SLOP PANEL  -  sloppy-doc.md  [en]
 ==================================================================
   HEADING HYGIENE    #.....................   3.0
                      emoji-heading (1x), colon-reveal-heading (2x), trailing-punct-heading (1x), numbered-prefix-clutter (1x), ...
-  DOC FORMATTING     #.....................   5.0
-                     github-alert-leak (1x), inline-header-bullets (3x), chatbot-artifacts (1x), hr-spam (4x)
+  DOC FORMATTING     ......................   0.0
+                     github-alert-leak (1x), inline-header-bullets (3x), chatbot-artifacts (1x), horizontal-rule (4x)
   FINGERPRINT        ###...................  15.4
                      1 invisible, 2 em dash, 0 '--', 0 hard space, 0 quoted phrase(s)
   SLOP DENSITY       ......................   0.0
@@ -57,29 +57,29 @@ GDOCS ANTI-SLOP PANEL  -  sloppy-doc.md  [en]
   VOICE & STRUCTURE  ################......  72.0
                      1 structural tell(s), 3 concrete marker(s), 46% bullet lines [not-just, uniform-bullets]
 ------------------------------------------------------------------
-  CRAFT SCORE        ####..................  16.1   FLAGGED
+  CRAFT SCORE        ###...................  15.6   FLAGGED
 
-  Weakest signal: SLOP DENSITY. Fix that first.
+  Weakest signal: DOC FORMATTING. Fix that first.
 
 
 GDOCS ANTI-SLOP PANEL  -  clean-doc.md  [en]
 ==================================================================
   HEADING HYGIENE    ###################### 100.0
-                     clean hierarchy (4 heading(s), 0 issues)
+                     clean hierarchy (5 heading(s), 0 issues)
   DOC FORMATTING     ###################### 100.0
-                     no Markdown leaks, HR spam, or chatbot wrappers
+                     no horizontal rules, leaks, or uncaptioned tables/figures
   FINGERPRINT        ###################### 100.0
                      0 invisible, 0 em dash, 0 '--', 0 hard space, 0 quoted phrase(s)
   SLOP DENSITY       ###################### 100.0
                      [en] 0 stock term(s), 0.0/100 words
-  BURSTINESS         #############.........  58.0
-                     variation 0.45 across 17 sentences (want 0.45+)
+  BURSTINESS         ##############........  62.8
+                     variation 0.48 across 18 sentences (want 0.45+)
   VOICE & STRUCTURE  ###################### 100.0
-                     0 structural tell(s), 33 concrete marker(s), 22% bullet lines
+                     0 structural tell(s), 37 concrete marker(s), 22% bullet lines
 ------------------------------------------------------------------
-  CRAFT SCORE        #################.....  79.0   PASS
+  CRAFT SCORE        ##################....  81.4   PASS
 
-  16.1 FLAGGED  ->  79.0 PASS   (+62.9)
+  15.6 FLAGGED  ->  81.4 PASS   (+65.8)
 ```
 
 </details>

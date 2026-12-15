@@ -82,6 +82,8 @@ def strip_code_and_tables(text):
     for ln in cleaned.splitlines():
         if _deslop.HEADING_RE.match(ln):
             continue
+        if _deslop.IMAGE_LINE_RE.match(ln):
+            continue
         if re.match(r"^\s*\|.*\|\s*$", ln):
             continue
         if re.match(r"^\s*(?:---+|___+|\*\*\*+)\s*$", ln):
@@ -120,10 +122,23 @@ def check_doc_formatting(text, lex):
             penalty += 15 * min(n, 3)
             notes.append(f"{leak['id']} ({n}x)")
 
-    hr_count = len(re.findall(r"(?m)^\s*(?:---+|___+|\*\*\*+)\s*$", text))
-    if hr_count > 2:
-        penalty += 10 * (hr_count - 2)
-        notes.append(f"hr-spam ({hr_count}x)")
+    clean_no_code = _deslop.CODE_FENCE_RE.sub("", text)
+    hr_count = len(re.findall(r"(?m)^\s*(?:---+|___+|\*\*\*+)\s*$", clean_no_code))
+    if hr_count >= 1:
+        penalty += 15 * min(hr_count, 3)
+        notes.append(f"horizontal-rule ({hr_count}x)")
+
+    cap_weights = {
+        "uncaptioned-table": 16,
+        "uncaptioned-figure": 16,
+        "table-missing-narration": 10,
+        "figure-missing-narration": 10,
+        "table-caption-not-h5": 8,
+        "figure-caption-not-h6": 8,
+    }
+    for f in _deslop.analyze_tables_and_figures(text):
+        penalty += cap_weights.get(f["id"], 10) * min(f["count"], 3)
+        notes.append(f"{f['id']} ({f['count']}x)")
 
     # Mechanical boldface overuse outside headings/tables
     prose = strip_code_and_tables(text)
@@ -136,7 +151,7 @@ def check_doc_formatting(text, lex):
 
     score = clamp(100.0 - penalty)
     if not notes:
-        return 100.0, "no Markdown leaks, HR spam, or chatbot wrappers"
+        return 100.0, "no horizontal rules, leaks, or uncaptioned tables/figures"
     return score, ", ".join(notes[:4]) + (", ..." if len(notes) > 4 else "")
 
 

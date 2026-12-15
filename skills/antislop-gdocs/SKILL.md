@@ -60,23 +60,31 @@ See [references/bad-headings.md](./references/bad-headings.md) for the 12 bad he
 
 ### Tier 1: Hard Gate (absolute, zero exceptions)
 - **GD-01 — No Em Dashes (`—`) or Spaced `--`:** Replace with periods, commas, colons, or parentheses. *(Exception: if the user's own writing sample deliberately uses em dashes, name the rule and ask whether to keep them.)*
-- **GD-02 — Zero Markdown-to-Docs Leaks:** Never push raw `> [!NOTE]`, `$$LaTeX$$`, HTML tags, literal `**`, or pageless `page-break` no-ops into Google Docs.
+- **GD-02 — Zero Markdown-to-Docs Leaks & Zero Horizontal Rules:** Never push raw `> [!NOTE]`, `$$LaTeX$$`, HTML tags, literal `**`, or pageless `page-break` no-ops into Google Docs. **FORBIDDEN by default:** decorative full-width horizontal divider lines (`---` or `{"op":"horizontal-rule"}`), unless the user explicitly asks for a divider line. Separate sections using heading `space_above` (16-24pt) instead.
 - **GD-03 — No Invisible Watermarks or Chatbot Artifacts:** Strip zero-width/format chars (`U+200B`, `U+FEFF`, `U+202F`, etc.) and delete chat wrappers (`"Certainly!"`, `"I hope this helps!"`, `"As an AI..."`).
 - **GD-04 — Real Numbers & Verbatim Payload:** Never invent statistics, dates, or benchmarks; use real sources or explicit `[ADD REAL DATA]` placeholders. During any deslop or rewrite pass, preserve exact numbers, dates, URLs, commands, file paths, API/system names, and **negations** (`not`, `never`, `no`, `only`, `except`, `tidak`, `bukan`, `jangan`, `kecuali`) verbatim. Clarity and accuracy always beat compression.
 - **GD-05 — No Fabricated Testimonials or Quotes:** Never invent stakeholder quotes, customer names, or fake attribution.
 - **GD-06 — Preserve Comment Anchors & Tabs:** Check `gdocs readonly read` for open comments before editing. Never blindly `--replace-all` a doc that has active review comments.
-- **GD-07 — Honest Heading Hierarchy:** Use real Google Docs Heading styles (`HEADING_1`..`HEADING_3`), never fake bold-only Normal Text paragraphs, never skip heading levels (H1 -> H3), and keep at most one H1/Title.
+- **GD-07 — Honest Heading Hierarchy & Auto Caption Levels:** Use real Google Docs Heading styles (`HEADING_1`..`HEADING_3`) for sections, never fake bold-only Normal Text paragraphs, never skip section levels (`H1 -> H3`), and keep at most one H1/Title. Reserve **`HEADING_5`** strictly for numbered table titles (`Table N. ...` / `Tabel N. ...`, placed ABOVE tables) and **`HEADING_6`** strictly for numbered figure titles (`Figure N. ...` / `Gambar N. ...`, placed BELOW images) so generating List of Tables (*Daftar Tabel*) and List of Figures (*Daftar Gambar*) is automatic.
 
 ### Tier 2: Purpose-Gate (allowed only with a written reason)
 - **GD-08 — Bad Heading Hygiene:** No decorative emojis (`🚀`), no ALL CAPS shouting headings, no trailing colons/periods, no `Section 1:` clutter, no colon-reveal clickbait (`The Silent Killer: ...`), and no empty template names (`Overview`, `Key Takeaways`, `Conclusion`) unless a formal spec requires them.
-- **GD-09 — Dose Cap on HRs and Callout Boxes:** Max 2 horizontal rules (after header metadata and before footer). Max 1–2 shaded `paragraph_bg_color` callouts per doc.
+- **GD-09 — Dose Cap on Callout Boxes (Zero HRs):** Zero horizontal rules by default (see `GD-02`). Cap shaded `paragraph_bg_color` callouts at 1-2 per document.
 - **GD-10 — Restrained Boldface & Quotes:** Do not mechanically bold every key term or wrap ordinary words in scare quotes.
 - **GD-11 — Functional Icons/Badges Only:** Status pills or colored table cells (`#d9ead3`, `#fff2cc`, `#f4cccc`) are allowed only when encoding real status.
 - **GD-12 — Intentional H3/H4 Depth:** Only use H3 when an H2 has 4+ paragraphs and distinct subtopics. Avoid 1-sentence H3 slide-deck soup.
-- **GD-13 — Deliberate Palette & Font Choice:** Do not autopilot every doc to `#1a73e8` Clean Blue + Roboto + `Confidential` footer; match the Document Read.
+- **GD-13 — Deliberate Palette, Typography & Justified Body Alignment:** Do not autopilot every doc to `#1a73e8` Clean Blue + Roboto + `Confidential` footer; match the Document Read. In `mutate batch`, set `"alignment": "JUSTIFIED"` in `set-default-style` for narrative body paragraphs, and set `"alignment": "START"` explicitly on headings (`HEADING_1`..`HEADING_3`) and code blocks so headings never stretch awkwardly.
+  ```json
+  {"op":"set-default-style","font_family":"Lato","font_size":11,"text_color":"#202124","line_spacing":115,"alignment":"JUSTIFIED"}
+  ```
+  Style `HEADING_5` (tables) and `HEADING_6` (figures) via `gdocs mutate format-named-styles`:
+  ```bash
+  gdocs mutate format-named-styles DOC_ID --style-type HEADING_5 --font-size 10 --text-color "#3c4043" --weight 700
+  gdocs mutate format-named-styles DOC_ID --style-type HEADING_6 --font-size 10 --text-color "#5f6368" --weight 400
+  ```
 
 ### Tier 3: Quality Locks (craft & consistency)
-- **GD-14 — Table Framing & Auto-Fit:** Never place a naked table right under a heading. Introduce it in prose, run `gdocs mutate auto-fit-tables DOC_ID`, and follow with a takeaway.
+- **GD-14 — Table & Figure Captions, Auto-Fit & Surrounding Narration:** Every table and every image must follow the 4-part frame: (1) lead-in prose referencing its number (`Table 1` / `Tabel 1` or `Figure 1` / `Gambar 1`), (2) numbered `HEADING_5` caption ABOVE each table or `HEADING_6` caption BELOW each image, (3) `gdocs mutate auto-fit-tables DOC_ID` on tables, and (4) follow-up narration after the table/caption explaining what the visual shows or decides. Never place an uncaptioned table or image with no follow-up prose.
 - **GD-15 — Answer First, Prose Backbone & Section Variety:** Open each major section with the decision, finding, or core point before background (BLUF). Keep one clear idea per sentence for operational steps, and do not turn arguments into bullet lists or repeat `heading -> paragraph -> table` identically across sections.
 - **GD-16 — Plain Language Over AI Vocabulary & Micro-Fillers:** Cut temporal runways (`"In today's fast-paced world"`, `"Di era digital yang serba cepat"`), hollow buzzwords (`delve`, `leverage`, `seamless`, `robust`, `krusial`, `komprehensif`), and empty micro-fillers (`basically`, `actually`, `simply`, `really`, `just` when empty; Indonesian `sebenarnya`, `pada dasarnya`, `hanya sekadar`) without breaking natural voice.
 - **GD-17 — Natural Rhythm Over Formula:** Cut `"It's not just X, it's Y"`, forced triads, `"The result?"`, participial tack-ons, and summary echoes.
@@ -91,7 +99,7 @@ See [references/bad-headings.md](./references/bad-headings.md) for the 12 bad he
 | Check | What it catches | Works across languages? |
 | :--- | :--- | :--- |
 | **HEADING HYGIENE** | Emojis, colon reveals, template titles, ALL CAPS, trailing punctuation, `Section N:`, multiple H1s, skipped levels, H3 soup, fake bold headings, mechanical Title Case | Yes |
-| **DOC FORMATTING** | `> [!NOTE]`, `$$LaTeX$$`, raw HTML, HR spam (>2), `- **Label:**` bullet walls, emoji bullets, bold overuse, chatbot wrappers | Yes |
+| **DOC FORMATTING** | Horizontal rules (`---`), `> [!NOTE]`, `$$LaTeX$$`, raw HTML, uncaptioned tables/images or missing follow-up narration, `- **Label:**` bullet walls, emoji bullets, bold overuse, chatbot wrappers | Yes |
 | **FINGERPRINT** | Invisible Unicode `Cf` watermarks, em dashes, `--`, non-standard spaces, excessive scare quotes | Yes |
 | **SLOP DENSITY** | Stock words/phrases in `references/slop.json` (`en` and `id` built-in; universal checks for any other language) | Built-in `en`/`id` + universal |
 | **BURSTINESS** | Prose sentence-length variation (coefficient of variation across Latin, accented, Cyrillic, Arabic, CJK scripts) | Yes |
@@ -137,7 +145,7 @@ If the user supplies a writing sample of their own:
 Before presenting the finished Google Doc or audit, verify all applicable items and include a concise **PASS/FAIL report** backed by concrete evidence:
 
 - **Full report** (for new docs or full audits):
-  - `GD-01..07` Hard Gate: zero em dashes, zero Markdown leaks, zero invisible chars, zero fabricated metrics/quotes, comment safety verified, clean heading hierarchy (`readonly toc` verified).
-  - `GD-08..13` Purpose-Gate: headings follow [bad-headings.md](./references/bad-headings.md), HR count <= 2, callouts <= 2, palette/typography justified by Document Read.
-  - `GD-14..18` Craft & `detect.py` Score: `detect.py` reached `PASS` (quote exact `CRAFT SCORE` and weakest check), tables framed & auto-fitted, clickable Google Doc URL included.
+  - `GD-01..07` Hard Gate: zero em dashes, zero Markdown leaks, zero decorative horizontal rules (`---` / `horizontal-rule`), zero invisible chars, zero fabricated metrics/quotes, comment safety verified, clean heading hierarchy (`HEADING_1..3` sections + `HEADING_5`/`HEADING_6` captions verified via `readonly toc`).
+  - `GD-08..13` Purpose-Gate: headings follow [bad-headings.md](./references/bad-headings.md), callouts <= 2, body paragraphs `"alignment": "JUSTIFIED"` (`"START"` on headings), palette/typography justified by Document Read.
+  - `GD-14..18` Craft & `detect.py` Score: `detect.py` reached `PASS` (quote exact `CRAFT SCORE` and weakest check), every table and image has a numbered `H5`/`H6` title + lead-in + follow-up narration + `auto-fit-tables`, clickable Google Doc URL included.
 - **Scoped report** (for small section edits): report every touched rule plus `detect.py` score on the edited section, and note `Untouched blocks: N/A`.

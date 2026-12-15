@@ -43,6 +43,26 @@ CODE_FENCE_RE = re.compile(r"(```[\s\S]*?```|~~~[\s\S]*?~~~)")
 INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
 URL_RE = re.compile(r"https?://\S+|www\.\S+|\S+@\S+\.\S+")
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
+TABLE_CAPTION_RE = re.compile(
+    r"^#{5}\s+(?:Table|Tabel|Tabla|Tableau|Tabelle|\u8868)\s+\d+(?:\.\d+)?[.:]?\s+\S+",
+    re.IGNORECASE,
+)
+FIGURE_CAPTION_RE = re.compile(
+    r"^#{6}\s+(?:Figure|Fig\.|Gambar|Figura|Abbildung|\u56f3|\u56fe)\s+\d+(?:\.\d+)?[.:]?\s+\S+",
+    re.IGNORECASE,
+)
+PLAIN_TABLE_CAP_RE = re.compile(
+    r"^\*{0,2}(?:Table|Tabel|Tabla|Tableau|Tabelle|\u8868)\s+\d+(?:\.\d+)?[.:]\s+\S+",
+    re.IGNORECASE,
+)
+PLAIN_FIGURE_CAP_RE = re.compile(
+    r"^\*{0,2}(?:Figure|Fig\.|Gambar|Figura|Abbildung|\u56f3|\u56fe)\s+\d+(?:\.\d+)?[.:]\s+\S+",
+    re.IGNORECASE,
+)
+IMAGE_LINE_RE = re.compile(r"^\s*!\[[^\]]*\]\([^)]+\)\s*$")
+HR_LINE_RE = re.compile(r"^\s*(?:---+|___+|\*\*\*+)\s*$")
+TABLE_ROW_RE = re.compile(r"^\s*\|.*\|\s*$")
+TABLE_SEP_RE = re.compile(r"^\s*\|[\s:|\-]+\|\s*$")
 EMOJI_CHAR_RE = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\u2700-\u27BF\uFE0F]")
 SENT_SPLIT_RE = re.compile(r"[^.!?\u3002\uff01\uff1f\n]+[.!?\u3002\uff01\uff1f]*")
 
@@ -191,6 +211,36 @@ def pass_heading_cleanup(text):
     return text, hits
 
 
+def pass_horizontal_rules(text):
+    """Remove decorative horizontal rule lines (---, ___, ***) outside YAML frontmatter."""
+    lines = text.splitlines()
+    fm_end = -1
+    if lines and lines[0].strip() == "---":
+        for j in range(1, min(len(lines), 30)):
+            if lines[j].strip() == "---":
+                fm_end = j
+                break
+
+    removed = 0
+    out_lines = []
+    for idx, line in enumerate(lines):
+        if idx <= fm_end:
+            out_lines.append(line)
+            continue
+        if HR_LINE_RE.match(line):
+            removed += 1
+            continue
+        out_lines.append(line)
+
+    hits = []
+    if removed:
+        hits.append({"name": "Decorative horizontal rule (---)", "count": removed, "to": "(removed)"})
+
+    cleaned = "\n".join(out_lines)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
+    return cleaned, hits
+
+
 def _match_case(src, repl):
     if not repl:
         return repl
@@ -272,13 +322,17 @@ def analyze_headings(text, lex):
 
     lines = text.splitlines()
     headings = []
+    structural_headings = []
     for idx, line in enumerate(lines):
         m = HEADING_RE.match(line)
         if m:
-            headings.append((idx, len(m.group(1)), m.group(2).strip()))
+            entry = (idx, len(m.group(1)), m.group(2).strip())
+            headings.append(entry)
+            if not (TABLE_CAPTION_RE.match(line) or FIGURE_CAPTION_RE.match(line)):
+                structural_headings.append(entry)
 
     # Multiple H1s
-    h1s = [h for h in headings if h[1] == 1]
+    h1s = [h for h in structural_headings if h[1] == 1]
     if len(h1s) > 1:
         findings.append({
             "id": "multiple-h1",
@@ -288,11 +342,11 @@ def analyze_headings(text, lex):
             "fix": "Use a single H1 for the document title and H2 for major sections.",
         })
 
-    # Skipped heading levels (e.g., H1 -> H3 or H2 -> H4)
+    # Skipped heading levels (ignoring valid H5 table / H6 figure caption headings)
     skipped = 0
-    for i in range(1, len(headings)):
-        prev_lvl = headings[i - 1][1]
-        curr_lvl = headings[i][1]
+    for i in range(1, len(structural_headings)):
+        prev_lvl = structural_headings[i - 1][1]
+        curr_lvl = structural_headings[i][1]
         if curr_lvl - prev_lvl > 1:
             skipped += 1
     if skipped:
@@ -301,14 +355,14 @@ def analyze_headings(text, lex):
             "name": "Skipped heading hierarchy level",
             "count": skipped,
             "severity": "HIGH",
-            "fix": "Step headings sequentially (H1 -> H2 -> H3) so Google Docs Outline stays intact.",
+            "fix": "Step section headings sequentially (H1 -> H2 -> H3); reserve H5/H6 for Table/Figure captions.",
         })
 
     # Over-fragmented tiny H3/H4 soup
     tiny_subs = 0
-    for i, (line_idx, lvl, _) in enumerate(headings):
-        if lvl >= 3:
-            end_idx = headings[i + 1][0] if i + 1 < len(headings) else len(lines)
+    for i, (line_idx, lvl, _) in enumerate(structural_headings):
+        if lvl in (3, 4):
+            end_idx = structural_headings[i + 1][0] if i + 1 < len(structural_headings) else len(lines)
             section_text = " ".join(lines[line_idx + 1:end_idx]).strip()
             wc = len(section_text.split())
             if 0 < wc < 25:
@@ -342,9 +396,9 @@ def analyze_headings(text, lex):
             "fix": "Convert standalone **Bold** lines to real H2/H3 headings so TOC and #heading= links work.",
         })
 
-    # Mechanical Title Case on H2+ headings (4+ words)
+    # Mechanical Title Case on H2+ structural headings (4+ words)
     mech_tc = 0
-    for _, lvl, title in headings:
+    for _, lvl, title in structural_headings:
         if lvl < 2:
             continue
         words = re.findall(r"[A-Za-z]+", title)
@@ -367,6 +421,127 @@ def analyze_headings(text, lex):
     return findings
 
 
+def analyze_tables_and_figures(text):
+    """Verify every table and image has a numbered H5/H6 caption and follow-up narration."""
+    clean_text = CODE_FENCE_RE.sub(lambda m: "\n" * m.group(0).count("\n"), text)
+    lines = clean_text.splitlines()
+    n_lines = len(lines)
+
+    def _prev_nonempty(idx):
+        for j in range(idx - 1, -1, -1):
+            if lines[j].strip():
+                return j, lines[j]
+        return -1, ""
+
+    def _next_nonempty(idx):
+        for j in range(idx + 1, n_lines):
+            if lines[j].strip():
+                return j, lines[j]
+        return -1, ""
+
+    def _is_prose(ln):
+        if not ln.strip():
+            return False
+        if HEADING_RE.match(ln) or IMAGE_LINE_RE.match(ln) or TABLE_ROW_RE.match(ln) or HR_LINE_RE.match(ln):
+            return False
+        return True
+
+    uncap_tbl = 0
+    tbl_not_h5 = 0
+    tbl_no_narr = 0
+    uncap_fig = 0
+    fig_not_h6 = 0
+    fig_no_narr = 0
+
+    i = 0
+    while i < n_lines:
+        # Detect Markdown table block: header row followed by |---| separator row
+        if i + 1 < n_lines and TABLE_ROW_RE.match(lines[i]) and TABLE_SEP_RE.match(lines[i + 1]) and "-" in lines[i + 1]:
+            start_idx = i
+            end_idx = i + 1
+            while end_idx + 1 < n_lines and TABLE_ROW_RE.match(lines[end_idx + 1]):
+                end_idx += 1
+
+            _, prev_ln = _prev_nonempty(start_idx)
+            if TABLE_CAPTION_RE.match(prev_ln):
+                pass
+            elif PLAIN_TABLE_CAP_RE.match(prev_ln.strip()):
+                tbl_not_h5 += 1
+            else:
+                uncap_tbl += 1
+
+            _, next_ln = _next_nonempty(end_idx)
+            if not _is_prose(next_ln):
+                tbl_no_narr += 1
+
+            i = end_idx + 1
+            continue
+
+        # Detect Markdown image line
+        if IMAGE_LINE_RE.match(lines[i]):
+            next_idx, next_ln = _next_nonempty(i)
+            if next_idx != -1 and FIGURE_CAPTION_RE.match(next_ln):
+                _, after_cap = _next_nonempty(next_idx)
+                if not _is_prose(after_cap):
+                    fig_no_narr += 1
+            elif next_idx != -1 and PLAIN_FIGURE_CAP_RE.match(next_ln.strip()):
+                fig_not_h6 += 1
+                _, after_cap = _next_nonempty(next_idx)
+                if not _is_prose(after_cap):
+                    fig_no_narr += 1
+            else:
+                uncap_fig += 1
+            i += 1
+            continue
+
+        i += 1
+
+    flags = []
+    if uncap_tbl:
+        flags.append({
+            "id": "uncaptioned-table",
+            "name": f"Table without numbered H5 title above it ({uncap_tbl}x)",
+            "count": uncap_tbl,
+            "fix": "Add a numbered H5 title above each table (e.g. '##### Table 1. ...' or '##### Tabel 1. ...').",
+        })
+    if tbl_not_h5:
+        flags.append({
+            "id": "table-caption-not-h5",
+            "name": f"Table title not styled as H5 ({tbl_not_h5}x)",
+            "count": tbl_not_h5,
+            "fix": "Style table title as H5 (##### Tabel N. / Table N.) so Daftar Tabel / List of Tables is automatic.",
+        })
+    if tbl_no_narr:
+        flags.append({
+            "id": "table-missing-narration",
+            "name": f"Table missing follow-up narration paragraph ({tbl_no_narr}x)",
+            "count": tbl_no_narr,
+            "fix": "Add a prose paragraph after the table interpreting what the rows show.",
+        })
+    if uncap_fig:
+        flags.append({
+            "id": "uncaptioned-figure",
+            "name": f"Image without numbered H6 title below it ({uncap_fig}x)",
+            "count": uncap_fig,
+            "fix": "Add a numbered H6 title below each image (e.g. '###### Figure 1. ...' or '###### Gambar 1. ...') followed by narration.",
+        })
+    if fig_not_h6:
+        flags.append({
+            "id": "figure-caption-not-h6",
+            "name": f"Image title not styled as H6 ({fig_not_h6}x)",
+            "count": fig_not_h6,
+            "fix": "Style image title as H6 (###### Gambar N. / Figure N.) below the image so Daftar Gambar / List of Figures is automatic.",
+        })
+    if fig_no_narr:
+        flags.append({
+            "id": "figure-missing-narration",
+            "name": f"Image missing follow-up narration paragraph ({fig_no_narr}x)",
+            "count": fig_no_narr,
+            "fix": "Add a prose paragraph after the figure caption interpreting the visual.",
+        })
+    return flags
+
+
 def scan_diagnostics(text, lex):
     heading_flags = analyze_headings(text, lex)
 
@@ -379,15 +554,18 @@ def scan_diagnostics(text, lex):
         if n:
             doc_flags.append({"id": leak["id"], "name": leak["name"], "count": n, "fix": leak["fix"]})
 
-    # Horizontal rule spam (> 2)
-    hr_count = len(re.findall(r"(?m)^\s*(?:---+|___+|\*\*\*+)\s*$", text))
-    if hr_count > 2:
+    # Horizontal rule lines (banned by default in Google Docs)
+    clean_no_code = CODE_FENCE_RE.sub("", text)
+    hr_count = len(re.findall(r"(?m)^\s*(?:---+|___+|\*\*\*+)\s*$", clean_no_code))
+    if hr_count >= 1:
         doc_flags.append({
-            "id": "hr-spam",
-            "name": f"Excessive horizontal rules ({hr_count} found)",
+            "id": "horizontal-rule",
+            "name": f"Decorative horizontal rule line ({hr_count} found)",
             "count": hr_count,
-            "fix": "Keep at most 2 rules (after title metadata and before footer). Let heading spacing separate sections.",
+            "fix": "Remove horizontal divider lines; use heading space_above (16-24pt) instead.",
         })
+
+    doc_flags.extend(analyze_tables_and_figures(text))
 
     struct_flags = []
     for s in lex.get("structures", []):
@@ -436,6 +614,7 @@ def deslop(text, lex, lang="auto", run_lexical=True):
     protected, inv = pass_invisible(protected, lex)
     protected, typo = pass_typography(protected, lex)
     protected, head_clean = pass_heading_cleanup(protected)
+    protected, fmt_clean = pass_horizontal_rules(protected)
 
     if run_lexical and detected_lang in lex.get("lexicons", {}):
         protected, lexi = pass_lexical(protected, lex, detected_lang)
@@ -451,6 +630,7 @@ def deslop(text, lex, lang="auto", run_lexical=True):
         "invisible": inv,
         "typography": typo,
         "heading_cleanup": head_clean,
+        "formatting_cleanup": fmt_clean,
         "lexical": lexi,
         "heading_flags": diag["headings"],
         "doc_leaks": diag["doc_leaks"],
@@ -467,6 +647,7 @@ def render_report(report, out=sys.stderr):
         sum(h["count"] for h in report["invisible"])
         + sum(h["count"] for h in report["typography"])
         + sum(h["count"] for h in report["heading_cleanup"])
+        + sum(h["count"] for h in report.get("formatting_cleanup", []))
         + sum(h["count"] for h in report["lexical"])
     )
     flag_count = (
@@ -488,9 +669,9 @@ def render_report(report, out=sys.stderr):
         for h in report["typography"]:
             print(f"  {h['count']:>3}x  {h['name']} -> {h['to']}", file=out)
 
-    if report["heading_cleanup"]:
-        header("3. HEADINGS AUTO-CLEANED")
-        for h in report["heading_cleanup"]:
+    if report["heading_cleanup"] or report.get("formatting_cleanup"):
+        header("3. HEADINGS & FORMATTING AUTO-CLEANED")
+        for h in report["heading_cleanup"] + report.get("formatting_cleanup", []):
             print(f"  {h['count']:>3}x  {h['name']} -> {h['to']}", file=out)
 
     if report["lexical"]:

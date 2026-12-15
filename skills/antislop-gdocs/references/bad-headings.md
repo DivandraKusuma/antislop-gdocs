@@ -97,7 +97,21 @@ Use this reference to audit and fix all 12 bad heading formats.
 
 | Element | Google Docs Style | Recommended Case | When to Use |
 | :--- | :--- | :--- | :--- |
-| Document name | `TITLE` (or single H1) | Concise Title or Sentence case | Once at top of document (24–30pt) |
-| Major section | `HEADING_2` (or H1 if no Title style) | Sentence case | 4–7 substantive sections per doc |
+| Document name | `TITLE` (or single H1) | Concise Title or Sentence case | Once at top of document (24–30pt, left-aligned) |
+| Major section | `HEADING_2` (or H1 if no Title style) | Sentence case | 4–7 substantive sections per doc (`alignment: "START"`) |
 | Subtopic | `HEADING_3` | Sentence case | Only when an H2 has 4+ paragraphs and 2+ distinct subtopics |
-| Minor item | Bold lead-in or list/table | Sentence case | Instead of creating H4/H5 soup |
+| Minor item | Bold lead-in or list/table | Sentence case | Instead of creating H4 soup |
+| Table title | `HEADING_5` | Sentence case | Placed **above** every table (`Table N. ...` / `Tabel N. ...`) for automatic List of Tables |
+| Figure title | `HEADING_6` | Sentence case | Placed **below** every image (`Figure N. ...` / `Gambar N. ...`) for automatic List of Figures |
+
+## Automatic List of Tables & Figures Setup
+
+Reserving `HEADING_1`..`HEADING_3` for body sections and `HEADING_5`/`HEADING_6` for captions keeps your main Document Outline clean while letting Google Docs, Word exports, or `gdocs readonly toc` extract a dedicated List of Tables (*Daftar Tabel*) and List of Figures (*Daftar Gambar*) automatically:
+
+```bash
+# Table captions (HEADING_5): 10pt bold, placed ABOVE each table
+gdocs mutate format-named-styles DOC_ID --style-type HEADING_5 --font-size 10 --text-color "#3c4043" --weight 700
+
+# Figure captions (HEADING_6): 10pt regular/italic, placed BELOW each image
+gdocs mutate format-named-styles DOC_ID --style-type HEADING_6 --font-size 10 --text-color "#5f6368" --weight 400
+```
