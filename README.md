@@ -10,7 +10,7 @@
 
 # Anti-Slop for Google Docs
 
-<code>agy plugin install https://github.com/&lt;your-username&gt;/antislop-gdocs</code>
+<code>agy plugin install https://github.com/DivandraKusuma/antislop-gdocs</code>
 
 [Before &amp; After](#before-and-after) · [Bad Headings](#12-bad-heading-formats) · [Install](#install) · [What's Inside](#whats-inside) · [Usage Modes](#usage-modes) · [FAQ](#faq)
 
@@ -105,18 +105,18 @@ Headings in Google Docs drive the Document Outline, `#heading=` deep links, and 
 
 ## Install
 
-`antislop-gdocs` ships as a standard Antigravity plugin and skill folder with zero external Python dependencies (Python 3.8+ standard library only). Replace `<your-username>` with your GitHub handle after pushing.
+`antislop-gdocs` ships as a standard Antigravity plugin and skill folder with zero external Python dependencies (Python 3.8+ standard library only).
 
 ### Antigravity - Plugin
 
 ```bash
-agy plugin install https://github.com/<your-username>/antislop-gdocs
+agy plugin install https://github.com/DivandraKusuma/antislop-gdocs
 ```
 
 ### The skills directory
 
 ```bash
-npx skills add <your-username>/antislop-gdocs
+npx skills add DivandraKusuma/antislop-gdocs
 ```
 
 ### Manual global install

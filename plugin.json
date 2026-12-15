@@ -3,6 +3,8 @@
   "displayName": "Anti-Slop for Google Docs",
   "description": "Filter AI slop out of Google Docs: clean invisible Unicode watermarks, em dashes, Markdown-to-Docs leaks, and 12 bad heading formats, plus a 6-check local scoring panel that works across languages.",
   "version": "1.0.0",
+  "homepage": "https://github.com/DivandraKusuma/antislop-gdocs",
+  "repository": "https://github.com/DivandraKusuma/antislop-gdocs",
   "suggestedPrompts": [
     "Audit this Google Doc for AI slop, bad headings, and formatting leaks before I share it",
     "Draft a Q3 engineering proposal in Google Docs using antislop-gdocs",
